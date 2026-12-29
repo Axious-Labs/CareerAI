@@ -84,9 +84,9 @@ void main() {
 
     test('sortedBy sorts ascending and descending without mutating original', () {
       final items = ['banana', 'fig', 'apple', 'kiwi'];
-      expect(items.sortedBy<int>((s) => s.length), ['fig', 'kiwi', 'apple', 'banana']);
+      expect(items.sortedBy((s) => s.length), ['fig', 'kiwi', 'apple', 'banana']);
       expect(
-        items.sortedBy<int>((s) => s.length, descending: true),
+        items.sortedBy((s) => s.length, descending: true),
         ['banana', 'apple', 'kiwi', 'fig'],
       );
       expect(items, ['banana', 'fig', 'apple', 'kiwi']);

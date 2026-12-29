@@ -65,10 +65,11 @@ extension CareerNumExtensions on num {
   }
 
   /// Clamps this value to the integer range `[min, max]`.
-  int clampToInt(int min, int max) => toInt().clamp(min, max);
+  int clampToInt(int min, int max) => toInt().clamp(min, max).toInt();
 
   /// Clamps this value to the double range `[min, max]`.
-  double clampToDouble(double min, double max) => toDouble().clamp(min, max);
+  double clampToDouble(double min, double max) =>
+      toDouble().clamp(min, max).toDouble();
 }
 
 /// Convenience duration and ordinal helpers for [int].

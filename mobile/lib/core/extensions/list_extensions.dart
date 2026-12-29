@@ -103,13 +103,13 @@ extension CareerListExtensions<T> on List<T> {
   }
 
   /// Returns a new list sorted by a comparable key extracted via [keySelector].
-  List<T> sortedBy<K extends Comparable<K>>(
-    K Function(T item) keySelector, {
+  List<T> sortedBy(
+    Comparable<dynamic> Function(T item) keySelector, {
     bool descending = false,
   }) {
     final copy = List<T>.from(this);
     copy.sort((a, b) {
-      final result = keySelector(a).compareTo(keySelector(b));
+      final result = Comparable.compare(keySelector(a), keySelector(b));
       return descending ? -result : result;
     });
     return copy;
