@@ -144,13 +144,13 @@ class JobPosting {
   String get experienceLabel {
     switch (experienceLevel) {
       case ExperienceLevel.entry:
-        return 'Entry Level';
+        return 'Entry-level';
       case ExperienceLevel.mid:
-        return 'Mid Level';
+        return 'Mid-level';
       case ExperienceLevel.senior:
         return 'Senior';
       case ExperienceLevel.lead:
-        return 'Lead';
+        return 'Lead / Principal';
     }
   }
 }

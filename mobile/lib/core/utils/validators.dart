@@ -6,10 +6,6 @@ class AppValidators {
     r'^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$',
   );
 
-  static final RegExp _urlRegExp = RegExp(
-    r'^(https?:\/\/)?([a-zA-Z0-9.-]+(\.[a-zA-Z]{2,}))(:[0-9]+)?(\/.*)?$',
-  );
-
   /// Validates standard email structure.
   static String? email(String? value) {
     if (value == null || value.trim().isEmpty) {
@@ -49,7 +45,15 @@ class AppValidators {
       return null;
     }
     final trimmed = value.trim();
-    if (!_urlRegExp.hasMatch(trimmed)) {
+    final candidate = trimmed.contains('://') ? trimmed : 'https://$trimmed';
+    final uri = Uri.tryParse(candidate);
+    final isHttp = uri != null &&
+        (uri.scheme == 'http' || uri.scheme == 'https') &&
+        uri.host.isNotEmpty &&
+        (uri.host == 'localhost' ||
+            uri.host.contains('.') ||
+            uri.host.startsWith('['));
+    if (!isHttp) {
       return 'Please enter a valid URL';
     }
     return null;

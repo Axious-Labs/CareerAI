@@ -109,7 +109,7 @@ class MilestoneResource {
     return MilestoneResource(
       title: json['title'] as String? ?? 'Learning Resource',
       url: json['url'] as String? ?? '',
-      type: json['type'] as String? ?? 'article',
+      type: json['type'] as String? ?? 'resource',
     );
   }
 

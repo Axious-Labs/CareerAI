@@ -30,6 +30,21 @@ class ApplicationCard extends StatelessWidget {
     }
   }
 
+  String _getStatusCardLabel(ApplicationStatus status) {
+    switch (status) {
+      case ApplicationStatus.applied:
+        return 'Applied';
+      case ApplicationStatus.underReview:
+        return 'Under Review';
+      case ApplicationStatus.interviewing:
+        return 'Interviewing';
+      case ApplicationStatus.offer:
+        return 'Offer';
+      case ApplicationStatus.rejected:
+        return 'Rejected';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final statusColor = _getStatusColor(application.status);
@@ -67,7 +82,7 @@ class ApplicationCard extends StatelessWidget {
                   border: Border.all(color: statusColor),
                 ),
                 child: Text(
-                  application.statusDisplay,
+                  _getStatusCardLabel(application.status),
                   style: TextStyle(
                     color: statusColor,
                     fontSize: 11,
