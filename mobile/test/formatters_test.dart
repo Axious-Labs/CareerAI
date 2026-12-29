@@ -96,7 +96,7 @@ void main() {
 
   group('AppFormatters - String Manipulation & Files Unit Tests', () {
     test('truncate restricts strings to length with suffix', () {
-      expect(AppFormatters.truncate('Flutter Development', 10), 'Fluv...');
+      expect(AppFormatters.truncate('Flutter Development', 10), 'Flutter...');
       expect(AppFormatters.truncate('Short', 10), 'Short');
       expect(AppFormatters.truncate('Exact10Len', 10), 'Exact10Len');
     });

@@ -2,13 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:careerai_mobile/features/skills/presentation/skills_screen.dart';
+import 'package:careerai_mobile/features/skills/models/skill_model.dart';
+import 'package:careerai_mobile/features/skills/services/skills_service.dart';
+
+class _FakeSkillsService extends Fake implements SkillsService {
+  @override
+  Future<List<RoadmapMilestone>> getRoadmapMilestones() async =>
+      SkillsService.defaultRoadmap;
+}
 
 void main() {
   group('SkillsScreen Widget Unit Tests', () {
     testWidgets('SkillsScreen renders skill competencies, target role, and tabs', (tester) async {
       await tester.pumpWidget(
-        const ProviderScope(
-          child: MaterialApp(
+        ProviderScope(
+          overrides: [
+            skillsServiceProvider.overrideWithValue(_FakeSkillsService()),
+          ],
+          child: const MaterialApp(
             home: SkillsScreen(),
           ),
         ),
@@ -27,8 +38,11 @@ void main() {
 
     testWidgets('SkillsScreen switches between My Skills and Skill Gap Analysis view', (tester) async {
       await tester.pumpWidget(
-        const ProviderScope(
-          child: MaterialApp(
+        ProviderScope(
+          overrides: [
+            skillsServiceProvider.overrideWithValue(_FakeSkillsService()),
+          ],
+          child: const MaterialApp(
             home: SkillsScreen(),
           ),
         ),
