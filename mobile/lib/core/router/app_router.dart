@@ -13,6 +13,11 @@ import '../../features/interview/presentation/interview_prep_screen.dart';
 import '../../features/goals/presentation/goals_screen.dart';
 import '../../features/analytics/presentation/analytics_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
+import '../../features/settings/presentation/settings_screen.dart';
+import '../../features/onboarding/presentation/onboarding_screen.dart';
+import '../../features/help/presentation/help_center_screen.dart';
+import '../../features/help/presentation/about_app_screen.dart';
+import '../../features/career_tips/presentation/career_tips_screen.dart';
 
 class AppRouter {
   static final router = GoRouter(
@@ -73,6 +78,28 @@ class AppRouter {
       GoRoute(
         path: '/notifications',
         builder: (context, state) => const NotificationsScreen(),
+      ),
+      GoRoute(
+        path: '/settings',
+        builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: '/onboarding',
+        builder: (context, state) => OnboardingScreen(
+          onCompleted: () => context.go('/dashboard'),
+        ),
+      ),
+      GoRoute(
+        path: '/help',
+        builder: (context, state) => const HelpCenterScreen(),
+      ),
+      GoRoute(
+        path: '/about',
+        builder: (context, state) => const AboutAppScreen(),
+      ),
+      GoRoute(
+        path: '/career-tips',
+        builder: (context, state) => const CareerTipsScreen(),
       ),
     ],
   );
