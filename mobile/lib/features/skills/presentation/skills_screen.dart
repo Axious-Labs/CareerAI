@@ -175,7 +175,7 @@ class _SkillsScreenState extends ConsumerState<SkillsScreen> {
               ),
             ] else ...[
               // Skill Gap Analysis Cards
-              const Text('Identified Skill Gaps', style: AppTextStyles.h2),
+              const Text('Target Role Gap Matrix', style: AppTextStyles.h2),
               const SizedBox(height: 4),
               const Text(
                 'Focusing on these domains maximizes job match percentage',

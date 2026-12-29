@@ -37,7 +37,7 @@ void main() {
 
       expect(find.text('Senior Flutter Developer'), findsOneWidget);
       expect(find.text('Axious Labs • Remote'), findsOneWidget);
-      expect(find.text('INTERVIEWING'), findsOneWidget);
+      expect(find.text('Interviewing'), findsOneWidget);
       expect(find.text('Passed initial portfolio screen'), findsOneWidget);
       expect(find.text('System Architecture Round'), findsOneWidget);
       expect(find.text('Applied 4 days ago'), findsOneWidget);

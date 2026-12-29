@@ -250,7 +250,7 @@ class DashboardScreen extends ConsumerWidget {
         },
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.dashboard), label: 'Dashboard'),
-          BottomNavigationBarItem(icon: Icon(Icons.bolt), label: 'Skills'),
+          BottomNavigationBarItem(icon: Icon(Icons.bolt), label: 'My Skills'),
           BottomNavigationBarItem(icon: Icon(Icons.work), label: 'Jobs'),
           BottomNavigationBarItem(icon: Icon(Icons.assignment), label: 'Applications'),
           BottomNavigationBarItem(icon: Icon(Icons.smart_toy), label: 'AI Chat'),

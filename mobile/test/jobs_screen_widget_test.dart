@@ -15,6 +15,9 @@ class MockJobsService extends JobsService {
   }
 }
 
+Finder appBarIcon(IconData icon) =>
+    find.descendant(of: find.byType(AppBar), matching: find.byIcon(icon));
+
 void main() {
   group('JobsScreen Widget Tests', () {
     testWidgets('JobsScreen renders AppBar title, search bar, and bookmark toggle', (tester) async {
@@ -34,7 +37,7 @@ void main() {
 
       expect(find.text('Matched Opportunities'), findsOneWidget);
       expect(find.byType(TextField), findsOneWidget);
-      expect(find.byIcon(Icons.bookmark_outline), findsOneWidget);
+      expect(appBarIcon(Icons.bookmark_outline), findsOneWidget);
       expect(find.byIcon(Icons.filter_list), findsOneWidget);
     });
 
@@ -80,12 +83,12 @@ void main() {
       await tester.pump();
       await tester.pump();
 
-      final bookmarkButton = find.byIcon(Icons.bookmark_outline);
+      final bookmarkButton = appBarIcon(Icons.bookmark_outline);
       await tester.tap(bookmarkButton);
       await tester.pump();
       await tester.pump();
 
-      expect(find.byIcon(Icons.bookmark), findsOneWidget);
+      expect(appBarIcon(Icons.bookmark), findsOneWidget);
     });
   });
 }

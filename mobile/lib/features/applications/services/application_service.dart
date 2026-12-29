@@ -102,9 +102,9 @@ class ApplicationService {
       title: 'Junior Full-Stack & AI Developer',
       company: 'Nexus Innovations',
       location: 'Remote',
-      status: ApplicationStatus.offer,
+      status: ApplicationStatus.rejected,
       appliedDate: '2 weeks ago',
-      notes: 'Received formal offer for summer engineering cohort!',
+      notes: 'Application closed after the final interview round.',
       rounds: [
         InterviewRoundInfo(
           roundName: 'Technical Architecture & Live Coding',

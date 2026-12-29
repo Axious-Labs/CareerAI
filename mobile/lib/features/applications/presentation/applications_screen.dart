@@ -68,27 +68,24 @@ class _ApplicationsScreenState extends ConsumerState<ApplicationsScreen> {
       body: Column(
         children: [
           // Filter Chips Row
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
+          Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-            child: Row(
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
               children: [
                 ChoiceChip(
                   label: const Text('All Applications'),
                   selected: _filterStatus == null,
                   onSelected: (_) => setState(() => _filterStatus = null),
                 ),
-                const SizedBox(width: 8),
                 ...ApplicationStatus.values.map((status) {
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 8.0),
-                    child: ChoiceChip(
-                      label: Text(status.name.toUpperCase()),
-                      selected: _filterStatus == status,
-                      onSelected: (selected) {
-                        setState(() => _filterStatus = selected ? status : null);
-                      },
-                    ),
+                  return ChoiceChip(
+                    label: Text(status.name.toUpperCase()),
+                    selected: _filterStatus == status,
+                    onSelected: (selected) {
+                      setState(() => _filterStatus = selected ? status : null);
+                    },
                   );
                 }),
               ],

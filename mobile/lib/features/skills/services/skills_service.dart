@@ -86,7 +86,7 @@ class SkillsService {
   static const List<SkillItem> defaultUserSkills = [
     SkillItem(
       id: 'sk_1',
-      name: 'Python',
+      name: 'Python & NumPy',
       category: 'Programming Languages',
       proficiency: SkillProficiency.advanced,
       level: 0.88,
@@ -142,7 +142,7 @@ class SkillsService {
 
   static const List<SkillGapItem> defaultGaps = [
     SkillGapItem(
-      skillName: 'LangGraph & Multi-Agent Loops',
+      skillName: 'LangGraph & Multi-Agent Workflows',
       importance: 'HIGH',
       estimatedTimeToMaster: '2 weeks',
       rationale:

@@ -97,7 +97,7 @@ void main() {
     });
 
     test('CareerGoal handles overdue and remaining days computation', () {
-      final baseDate = DateTime(2026, 10, 28);
+      final baseDate = DateTime.now();
       final futureGoal = CareerGoal(
         id: 'goal_future',
         userId: 'u_1',

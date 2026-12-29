@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../core/constants/api_endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../models/chat_message_model.dart';
 
@@ -46,7 +45,7 @@ class AiChatService {
       ChatMessageData(
         id: 'init_1',
         text:
-            'Hello Alex! I am your CareerAI Mentor by Axious Labs. I can analyze your resume ATS match, conduct mock interviews, or tailor learning roadmaps. What would you like to explore?',
+            "Hello Alex! I'm your CareerAI assistant from Axious Labs. I can analyze your resume ATS match, conduct mock interviews, or tailor learning roadmaps. What would you like to explore?",
         sender: MessageSender.ai,
         timestamp: '10:00 AM',
         quickReplies: [
@@ -60,19 +59,6 @@ class AiChatService {
   }
 
   Future<ChatMessageData> generateResponse(String userPrompt) async {
-    try {
-      final response = await apiClient.dio.post(
-        ApiEndpoints.chat,
-        data: {'message': userPrompt, 'context': 'career_guidance'},
-      );
-      if (response.data != null && response.data['data'] != null) {
-        return ChatMessageData.fromJson(
-            response.data['data'] as Map<String, dynamic>);
-      }
-    } catch (_) {
-      // Fallback
-    }
-
     final lower = userPrompt.toLowerCase();
     String replyText =
         'That is an insightful career question. Building practical open-source artifacts, mastering distributed workflows, and writing clean automated test suites are the highest-signal indicators for engineering hiring managers.';
